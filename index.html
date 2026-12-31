@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>إلى أمي ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+#intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  padding: 20px;
+}
+
+#intro h1 {
+  font-size: 35px;
+  margin: 0;
+  color: #fff;
+}
+
+#intro button {
+  border: 1px solid #fff;
+  background: #fff;
+  color: #000;
+  padding: 13px 45px;
+  font-size: 22px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+#main {
+  display: none;
+  padding: 25px 15px 45px;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  font-size: 27px;
+  margin: 5px 0 25px;
+  line-height: 1.7;
+}
+
+.mother-photo {
+  width: min(65vw, 220px);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 25px;
+  border: 2px solid #777;
+  border-radius: 15px;
+}
+
+.flowers-video {
+  width: min(100%, 540px);
+  display: block;
+  margin: 0 auto 30px;
+  border-radius: 12px;
+  pointer-events: none;
+  outline: none;
+}
+
+.poem {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 22px 15px;
+  border: 1px solid #444;
+  border-radius: 15px;
+  color: #eee;
+  font-size: 21px;
+  line-height: 2.1;
+}
+
+@media (max-width: 480px) {
+  #intro h1 {
+    font-size: 29px;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  .poem {
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <h1>اضغطي</h1>
+  <button id="enterButton">هنا</button>
+</div>
+
+<div id="main">
+
+  <h2>إلى أحن وأغلى أم في الدنيا</h2>
+
+  <img
+    class="mother-photo"
+    src="mother.jpg"
+    alt="صورة أمي"
+  >
+
+  <video
+    id="flowersVideo"
+    class="flowers-video"
+    autoplay
+    muted
+    playsinline
+    preload="auto"
+    disablepictureinpicture
+    controlslist="nodownload noplaybackrate nofullscreen"
+  >
+    <source src="flowers.mp4" type="video/mp4">
+  </video>
+
+  <div class="poem">
+    كل الناس يا أمي مياهٌ<br>
+    ووحدكِ زمزمٌ يروي فؤادي<br>
+    يا أمي يا نبع الحنان وسرّه<br>
+    يا أجمل نعمةٍ وهبها لي الزمان<br>
+    إن غاب عن عيني ضياءٌ لحظةً<br>
+    فدعاؤكِ في دربي يضيء مكاني
+  </div>
+
+  <div class="poem">
+    أمي وإن طال الزمان بُعدنا<br>
+    يبقى حنانكِ ساكنًا في أضلعي<br>
+    أنتِ الأمان إذا الحياة تضيق بي<br>
+    وأنتِ الدعاء ونور كل مطلعي<br>
+    ربي يحفظكِ يا أغلى ما أملك<br>
+    ويجعل السعادة لا تفارق قلبكِ
+  </div>
+
+</div>
+
+<audio id="mySong" preload="auto" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const enterButton = document.getElementById("enterButton");
+const intro = document.getElementById("intro");
+const main = document.getElementById("main");
+const song = document.getElementById("mySong");
+const video = document.getElementById("flowersVideo");
+
+enterButton.addEventListener("click", async function () {
+
+  intro.style.display = "none";
+  main.style.display = "block";
+
+  // تشغيل الأغنية بعد ضغطة الزر مباشرة
+  song.volume = 1;
+
+  try {
+    await song.play();
+  } catch (error) {
+    console.log("تعذر تشغيل الأغنية:", error);
+  }
+
+  // تشغيل فيديو الوردة بدون صوت أو أزرار
+  video.muted = true;
+  video.controls = false;
+
+  try {
+    await video.play();
+  } catch (error) {
+    console.log("تعذر تشغيل الفيديو:", error);
+  }
+
+});
+
+// إعادة فيديو الوردة من البداية كل 5 ثواني
+setInterval(function () {
+  if (!video.paused) {
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  } else {
+    video.play().catch(() => {});
+  }
+}, 5000);
+
+// منع قائمة الضغط المطول على الفيديو
+video.addEventListener("contextmenu", function(event) {
+  event.preventDefault();
+});
+</script>
+
+</body>
+</html>
