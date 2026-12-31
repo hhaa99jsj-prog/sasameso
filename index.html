@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
-<title>إلى أمي ❤️</title>
+<title>إلى أمي</title>
 
 <style>
 * {
@@ -182,7 +182,7 @@ enterButton.addEventListener("click", async function () {
   intro.style.display = "none";
   main.style.display = "block";
 
-  // تشغيل الأغنية بعد ضغطة الزر مباشرة
+  // تشغيل الأغنية عند الضغط على الزر
   song.volume = 1;
 
   try {
@@ -191,7 +191,7 @@ enterButton.addEventListener("click", async function () {
     console.log("تعذر تشغيل الأغنية:", error);
   }
 
-  // تشغيل فيديو الوردة بدون صوت أو أزرار
+  // تشغيل فيديو الوردة
   video.muted = true;
   video.controls = false;
 
@@ -203,20 +203,41 @@ enterButton.addEventListener("click", async function () {
 
 });
 
-// إعادة فيديو الوردة من البداية كل 5 ثواني
-setInterval(function () {
-  if (!video.paused) {
-    video.currentTime = 0;
-    video.play().catch(() => {});
-  } else {
-    video.play().catch(() => {});
+// إيقاف الفيديو قبل نهايته بثانية
+// الانتظار 5 ثوانٍ ثم تشغيله من البداية
+let waitingToReplay = false;
+
+video.addEventListener("timeupdate", function () {
+
+  if (
+    !waitingToReplay &&
+    video.duration &&
+    video.currentTime >= video.duration - 1
+  ) {
+
+    waitingToReplay = true;
+
+    video.pause();
+
+    setTimeout(function () {
+
+      video.currentTime = 0;
+
+      video.play().catch(() => {});
+
+      waitingToReplay = false;
+
+    }, 5000);
+
   }
-}, 5000);
+
+});
 
 // منع قائمة الضغط المطول على الفيديو
 video.addEventListener("contextmenu", function(event) {
   event.preventDefault();
 });
+
 </script>
 
 </body>
